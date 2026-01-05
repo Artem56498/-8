@@ -3,11 +3,63 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ЗДО «Садочок Ластівка» — Офіційний сайт дитячого садка</title>
+<title>ЗДО «Садочок Ластівка» — Офіційний сайт дитячого садка в Україні</title>
 <meta name="description" content="Офіційний сайт ЗДО «Садочок Ластівка». Дитячий садок для гармонійного розвитку дітей від 2 до 7 років. Якісна дошкільна освіта, інклюзивне навчання, досвідчені педагоги.">
 <meta name="keywords" content="ЗДО Ластівка, Садочок Ластівка, ЗДО Садочок Ластівка, дитячий садок, дошкільна освіта, дитячий сад Україна, виховання дітей, інклюзивна освіта">
 <meta name="author" content="ЗДО «Садочок Ластівка»">
 <meta name="google-site-verification" content="5DY4VIa_L75qfTrLYJ2YRZODg166UXfiBugnxbJqb1I">
+
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+<!-- Structured Data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "ЗДО «Садочок Ластівка»",
+  "description": "Дитячий садок для дошкільної освіти дітей віком від 2 до 7 років",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "вул. Прикордона",
+    "addressLocality": "Овруч",
+    "addressCountry": "Україна"
+  },
+  "telephone": "+380-44-123-45-67",
+  "email": "info@sadocok-lastivka.ua",
+  "url": "https://artem56498.github.io/Lastivka/",
+  "openingHours": "Mo-Fr 07:30-18:30",
+  "image": "https://img.icons8.com/color/512/000000/children.png",
+  "sameAs": [
+    "https://www.facebook.com/sadocoklastivka"
+  ]
+}
+</script>
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://artem56498.github.io/Lastivka/">
+<meta property="og:title" content="ЗДО «Садочок Ластівка» — Офіційний сайт дитячого садка">
+<meta property="og:description" content="Якісна дошкільна освіта для дітей від 2 до 7 років. Досвідчені педагоги, сучасні методики, індивідуальний підхід.">
+<meta property="og:image" content="https://img.icons8.com/color/512/000000/children.png">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://artem56498.github.io/Lastivka/">
+<meta property="twitter:title" content="ЗДО «Садочок Ластівка» — Офіційний сайт дитячого садка">
+<meta property="twitter:description" content="Якісна дошкільна освіта для дітей від 2 до 7 років. Досвідчені педагоги, сучасні методики, індивідуальний підхід.">
+<meta property="twitter:image" content="https://img.icons8.com/color/512/000000/children.png">
+
+<!-- Favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👶</text></svg>">
+<link rel="apple-touch-icon" href="https://img.icons8.com/color/144/000000/children.png">
+<meta name="theme-color" content="#4a6fa5">
 
 <style>
 /* ======== БАЗОВІ СТИЛІ ======== */
@@ -362,26 +414,6 @@ nav {
         </div>
     </div>
 </div>
-<footer>
-    <p>© 2026 ЗДО «Садочок Ластівка». Всі права захищені.</p>
-    <p style="opacity: 0.8; font-size: 0.9rem; margin-top: 0.5rem;">Офіційний сайт закладу дошкільної освіти</p>
-</footer>
-
-<!-- МОДАЛЬНЕ ВІКНО ВХОДУ -->
-<div id="loginModal" class="modal">
-    <div class="modal-content">
-        <button class="modal-close" onclick="closeLoginModal()">×</button>
-        <h3>🔐 Вхід в систему</h3>
-        <input type="text" class="modal-input" id="loginUsername" placeholder="Логін або email" autocomplete="username">
-        <input type="password" class="modal-input" id="loginPassword" placeholder="Пароль" autocomplete="current-password">
-        <button class="modal-btn" onclick="handleLogin()">Увійти</button>
-        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem;">
-            <p style="margin: 0 0 5px 0; color: #666;">Для демонстрації:</p>
-            <p style="margin: 0; color: #666;">Логін: <strong>admin</strong></p>
-            <p style="margin: 0; color: #666;">Пароль: <strong>admin123</strong></p>
-        </div>
-    </div>
-</div>
 
 <style>
 /* ======== CARDS ======== */
@@ -473,7 +505,32 @@ nav {
     gap: 15px;
     margin-top: 1rem;
 }
+</style>
+<footer>
+    <p>© 2026 ЗДО «Садочок Ластівка». Всі права захищені.</p>
+    <p style="opacity: 0.8; font-size: 0.9rem; margin-top: 0.5rem;">Офіційний сайт закладу дошкільної освіти</p>
+    <p style="opacity: 0.6; font-size: 0.8rem; margin-top: 0.5rem;">
+        Адреса: вул. Прикладна, 123, м. Київ • Телефон: (044) 123-45-67 • Email: info@sadocok-lastivka.ua
+    </p>
+</footer>
 
+<!-- МОДАЛЬНЕ ВІКНО ВХОДУ -->
+<div id="loginModal" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeLoginModal()">×</button>
+        <h3>🔐 Вхід в систему</h3>
+        <input type="text" class="modal-input" id="loginUsername" placeholder="Логін або email" autocomplete="username">
+        <input type="password" class="modal-input" id="loginPassword" placeholder="Пароль" autocomplete="current-password">
+        <button class="modal-btn" onclick="handleLogin()">Увійти</button>
+        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem;">
+            <p style="margin: 0 0 5px 0; color: #666;">Для демонстрації:</p>
+            <p style="margin: 0; color: #666;">Логін: <strong>admin</strong></p>
+            <p style="margin: 0; color: #666;">Пароль: <strong>admin123</strong></p>
+        </div>
+    </div>
+</div>
+
+<style>
 /* ======== MODAL ======== */
 .modal {
     display: none;
@@ -751,31 +808,47 @@ style.textContent = `
 document.head.appendChild(style);
 
 // ====================
-// ДОДАТКОВА SEO-ОПТИМІЗАЦІЯ
+// GOOGLE ANALYTICS ДОДАТКОВІ ПОДІЇ
 // ====================
-// Додаємо структуровані дані для пошукових систем
-const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "EducationalOrganization",
-    "name": "ЗДО «Садочок Ластівка»",
-    "description": "Дитячий садок для дошкільної освіти дітей віком від 2 до 7 років",
-    "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Київ",
-        "addressCountry": "Україна"
-    },
-    "telephone": "+380-44-123-45-67",
-    "email": "info@sadocok-lastivka.ua",
-    "url": window.location.href
-};
+// Функція для відстеження переходів по вкладках
+function trackTabSwitch(tabName) {
+    if (typeof gtag !== 'undefined') {
+        gtag('event', 'tab_switch', {
+            'event_category': 'engagement',
+            'event_label': tabName
+        });
+    }
+}
 
-const script = document.createElement('script');
-script.type = 'application/ld+json';
-script.textContent = JSON.stringify(structuredData);
-document.head.appendChild(script);
+// Функція для відстеження кліків на Google Drive посилання
+function trackDriveLinkClick(linkName) {
+    if (typeof gtag !== 'undefined') {
+        gtag('event', 'drive_link_click', {
+            'event_category': 'engagement',
+            'event_label': linkName
+        });
+    }
+}
+
+// Додаємо відстеження для переходів по вкладках
+navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const tabId = btn.getAttribute('data-tab');
+        trackTabSwitch(tabId);
+    });
+});
+
+// Додаємо відстеження для кліків на Google Drive посилання
+document.querySelectorAll('.drive-link').forEach(link => {
+    link.addEventListener('click', function() {
+        const linkText = this.textContent || this.innerText;
+        trackDriveLinkClick(linkText);
+    });
+});
 
 console.log('🚀 Сайт ЗДО «Садочок Ластівка» завантажено та готовий до роботи');
 console.log('🔗 URL: https://artem56498.github.io/Lastivka/');
+console.log('📊 Google Analytics активовано');
 console.log('🔍 Оптимізовано для Google Search Console');
 </script>
 </body>
