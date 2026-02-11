@@ -64,16 +64,16 @@
 <style>
 /* ======== БАЗОВІ СТИЛІ ======== */
 :root {
-    --primary: #4a6fa5;
-    --primary-dark: #385d8a;
-    --accent: #6dbfb8;
-    --accent-light: #8fd9d2;
-    --light: #f8f9fa;
-    --light-gray: #e9ecef;
+    --primary: #3f6fd8;
+    --primary-dark: #2d53ae;
+    --accent: #2dbca3;
+    --accent-light: #83e3d3;
+    --light: #f7faff;
+    --light-gray: #e3ebfa;
     --medium-gray: #adb5bd;
-    --dark: #343a40;
-    --shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-    --shadow-hover: 0 12px 35px rgba(0, 0, 0, 0.15);
+    --dark: #2c3650;
+    --shadow: 0 14px 34px rgba(33, 64, 121, 0.11);
+    --shadow-hover: 0 18px 42px rgba(33, 64, 121, 0.2);
     --radius: 16px;
     --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
@@ -86,7 +86,10 @@
 
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+    background:
+        radial-gradient(circle at 15% 20%, #ecf6ff 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, #e4fff9 0%, transparent 35%),
+        linear-gradient(135deg, #f5f8ff 0%, #e9f0fb 100%);
     color: var(--dark);
     line-height: 1.6;
     min-height: 100vh;
@@ -107,6 +110,19 @@ header {
     max-width: 1200px;
     margin: 0 auto;
     position: relative;
+}
+
+.header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    margin-bottom: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 header h1 {
@@ -249,6 +265,22 @@ nav {
     padding: 0 20px 40px;
 }
 
+.quick-highlights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.highlight-item {
+    background: white;
+    border-radius: 14px;
+    padding: 0.9rem 1rem;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(63, 111, 216, 0.08);
+    font-size: 0.95rem;
+}
+
 .section {
     display: none;
     opacity: 0;
@@ -279,6 +311,7 @@ nav {
 
 <header>
     <div class="header-content">
+        <div class="header-badge">🌱 Безпечний простір для щасливого дитинства</div>
         <h1>ЗДО «Садочок Ластівка»</h1>
         <p>Офіційний сайт дитячого садка</p>
         <button class="login-btn" onclick="openLoginModal()">Увійти в систему</button>
@@ -299,6 +332,12 @@ nav {
 <div class="container">
     <!-- ГОЛОВНА -->
     <div id="home" class="section active">
+        <div class="quick-highlights">
+            <div class="highlight-item">🕒 Пн–Пт: 07:30–18:30</div>
+            <div class="highlight-item">🧩 Інклюзивний підхід у навчанні</div>
+            <div class="highlight-item">👩‍🏫 Досвідчені педагоги</div>
+            <div class="highlight-item">📞 Комунікація з батьками щодня</div>
+        </div>
         <div class="card">
             <h2>Ласкаво просимо!</h2>
             <p>Офіційний сайт ЗДО «Садочок Ластівка» — місце, де кожна дитина отримує турботу, любов та якісну дошкільну освіту.</p>
@@ -522,10 +561,11 @@ nav {
         <input type="text" class="modal-input" id="loginUsername" placeholder="Логін або email" autocomplete="username">
         <input type="password" class="modal-input" id="loginPassword" placeholder="Пароль" autocomplete="current-password">
         <button class="modal-btn" onclick="handleLogin()">Увійти</button>
-        <div style="margin-top: 1.5rem; padding: 1rem; background: #f8f9fa; border-radius: 8px; font-size: 0.9rem;">
-            <p style="margin: 0 0 5px 0; color: #666;">Для демонстрації:</p>
-            <p style="margin: 0; color: #666;">Логін: <strong>admin</strong></p>
-            <p style="margin: 0; color: #666;">Пароль: <strong>admin123</strong></p>
+        <p id="loginMessage" class="login-message" aria-live="polite"></p>
+        <div class="demo-box">
+            <p style="margin: 0 0 5px 0; color: #666;">Тестові акаунти:</p>
+            <p style="margin: 0; color: #666;">Адміністратор: <strong>admin / admin123</strong></p>
+            <p style="margin: 0; color: #666;">Вихователь: <strong>teacher / teacher123</strong></p>
         </div>
     </div>
 </div>
@@ -641,6 +681,25 @@ nav {
     box-shadow: 0 5px 15px rgba(74, 111, 165, 0.3);
 }
 
+.login-message {
+    min-height: 1.25rem;
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.login-message.error { color: #d63838; }
+.login-message.success { color: #1f7a1f; }
+
+.demo-box {
+    margin-top: 1.2rem;
+    padding: 0.95rem;
+    background: #f8fbff;
+    border: 1px solid #e3ebfa;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
 /* ======== FOOTER ======== */
 footer {
     text-align: center;
@@ -721,16 +780,26 @@ navBtns.forEach(btn => {
 // ====================
 // УПРАВЛІННЯ МОДАЛЬНИМИ ВІКНАМИ
 // ====================
+function setLoginMessage(text = '', type = '') {
+    const messageEl = document.getElementById('loginMessage');
+    messageEl.textContent = text;
+    messageEl.classList.remove('error', 'success');
+    if (type) {
+        messageEl.classList.add(type);
+    }
+}
+
 function openLoginModal() {
     document.getElementById('loginModal').style.display = 'flex';
+    setLoginMessage();
     document.getElementById('loginUsername').focus();
 }
 
 function closeLoginModal() {
     document.getElementById('loginModal').style.display = 'none';
-    // Очищаємо поля форми
     document.getElementById('loginUsername').value = '';
     document.getElementById('loginPassword').value = '';
+    setLoginMessage();
 }
 
 // Закриття модального вікна при кліку поза ним
@@ -753,23 +822,28 @@ document.addEventListener('keydown', function(e) {
 function handleLogin() {
     const username = document.getElementById('loginUsername').value.trim();
     const password = document.getElementById('loginPassword').value.trim();
-    
-    // Проста перевірка для демонстрації
-    if (username === 'admin' && password === 'admin123') {
-        alert('✅ Вітаємо, адміністраторе! Успішний вхід в систему.');
-        closeLoginModal();
-        
-        // Тут можна додати логіку для адмін-панелі
-        // Наприклад: document.querySelector('.admin-panel').classList.remove('hidden');
-    } else if (username && password) {
-        alert('👩‍🏫 Вітаємо, вихователю! Успішний вхід в систему.');
-        closeLoginModal();
-        
-        // Тут можна додати логіку для панелі вихователя
-        // Наприклад: document.querySelector('.educator-panel').classList.remove('hidden');
-    } else {
-        alert('❌ Будь ласка, введіть логін та пароль.');
+
+    const users = {
+        admin: { password: 'admin123', role: 'адміністратор' },
+        teacher: { password: 'teacher123', role: 'вихователь' }
+    };
+
+    if (!username || !password) {
+        setLoginMessage('❌ Будь ласка, введіть логін та пароль.', 'error');
+        return;
     }
+
+    const account = users[username.toLowerCase()];
+    if (!account || account.password !== password) {
+        setLoginMessage('❌ Невірний логін або пароль. Спробуйте ще раз.', 'error');
+        return;
+    }
+
+    setLoginMessage(`✅ Успішний вхід: ${account.role}.`, 'success');
+    setTimeout(() => {
+        alert(`Вітаємо! Ви увійшли як ${account.role}.`);
+        closeLoginModal();
+    }, 300);
 }
 
 // Автовход по клавіші Enter в модальному вікні
